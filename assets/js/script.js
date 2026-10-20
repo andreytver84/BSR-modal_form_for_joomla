@@ -318,10 +318,12 @@ document.addEventListener('DOMContentLoaded', () => {
             };
 
             const extracted = extractQuickOrderText();
+            const customTitle = (form.dataset.bsrOriginalTitle || '').trim();
+            const heading = canAutofill ? btnText : customTitle;
 
             if (extracted) {
                 if (qoMode === 'order') {
-                    const combined = (btnText + ' ' + extracted).trim();
+                    const combined = (heading + ' ' + extracted).trim();
 
                     if (title) {
                         title.textContent = combined;
@@ -330,9 +332,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         subject.value = combined;
                     }
                 } else {
-                    applyAutofill();
+                    if (title) {
+                        title.textContent = heading;
+                    }
 
-                    const heading = title ? title.textContent.trim() : btnText;
                     const topicLine = (qoTopic + ' ' + extracted).trim();
 
                     if (topic) {
