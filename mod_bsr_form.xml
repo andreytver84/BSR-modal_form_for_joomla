@@ -5,7 +5,7 @@
     <authorEmail>order@bestsite-studio.ru</authorEmail>
     <authorUrl>https://bestsite-tver.ru</authorUrl>
     <creationDate>2026</creationDate>
-    <version>2.7.1</version>
+    <version>2.7.2</version>
     <description><![CDATA[
         <div style="background: #f4f7f9; padding: 20px; border-left: 5px solid #004E82; border-radius: 4px; font-family: sans-serif; margin-bottom: 20px;">
             <h2 style="margin-top: 0; color: #004E82;">BSR Form — Инструкция</h2>
@@ -17,6 +17,7 @@
                 <li><b>Точечный вызов:</b> задайте "ID формы" в настройках (например, <code>order</code>) и используйте класс <code>bsr-open-order</code>.</li>
             </ul>
             <p><i>Пример:</i> <code>&lt;button class="bsr-open-order"&gt;Заказать&lt;/button&gt;</code></p>
+            <p>Тот же класс срабатывает на кнопках внутри слайдеров и каруселей, включая SP Page Builder и bxSlider: форма откроется, даже если слайдер перехватывает клик.</p>
             <h3 style="color: #333; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 20px;">2. Редирект после отправки</h3>
             <p>Если поле <b>"URL для редиректа"</b> заполнено (например: <code>/thanks</code>), пользователь будет перенаправлен на эту страницу сразу после успеха. Если пусто — покажется стандартное сообщение.</p>
             <h3 style="color: #333; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 20px;">3. Яндекс.Метрика</h3>

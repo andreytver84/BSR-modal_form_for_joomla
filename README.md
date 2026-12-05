@@ -46,6 +46,8 @@
    - Задайте в настройках модуля **ID формы** (например, `feedback`).
    - Используйте класс кнопки `bsr-open-feedback`.
 
+Класс работает и на кнопках внутри слайдеров и каруселей (SP Page Builder, bxSlider).
+
 **Пример HTML:**
 <button class="bsr-open-feedback sppb-btn">Сделать заказ</button>
 
@@ -92,6 +94,8 @@ To call the window, use CSS classes on buttons or links:
 2. **Specific call:**
    - Set the **Form ID** in the module settings (for example, `feedback`).
    - Use the button class `bsr-open-feedback`.
+
+The class also works on buttons inside sliders and carousels (SP Page Builder, bxSlider).
 
 **HTML Example:**
 <button class="bsr-open-feedback sppb-btn">Make an order</button>

@@ -206,6 +206,73 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const findOpenButton = (node) => {
+        let el = node && node.nodeType === 1 ? node : node && node.parentElement;
+
+        while (el && el !== document.documentElement) {
+            if (el.classList && [...el.classList].some((name) => name === 'bsr-open-modal' || name.startsWith('bsr-open-'))) {
+                return el;
+            }
+
+            el = el.parentElement;
+        }
+
+        return null;
+    };
+
+    // bxSlider (SP Page Builder) вызывает preventDefault на pointerdown/pointerup
+    // и глушит нативный click у ссылок внутри карусели. Короткое отпускание
+    // кнопки возвращаем как обычный click, свайп слайда не трогаем.
+    let sliderPointer = null;
+
+    document.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) {
+            sliderPointer = null;
+            return;
+        }
+
+        const openBtn = findOpenButton(e.target);
+
+        sliderPointer = openBtn ? {
+            btn: openBtn,
+            x: e.clientX,
+            y: e.clientY,
+            swallowed: false,
+        } : null;
+    }, true);
+
+    document.addEventListener('pointerdown', (e) => {
+        if (sliderPointer && e.defaultPrevented) {
+            sliderPointer.swallowed = true;
+        }
+    });
+
+    document.addEventListener('pointerup', (e) => {
+        const state = sliderPointer;
+        sliderPointer = null;
+
+        if (!state || !state.swallowed || e.button !== 0 || !state.btn.isConnected) {
+            return;
+        }
+
+        if (Math.hypot(e.clientX - state.x, e.clientY - state.y) > 40) {
+            return;
+        }
+
+        state.btn.dispatchEvent(new MouseEvent('click', {
+            bubbles: true,
+            cancelable: true,
+            view: window,
+            button: 0,
+            clientX: e.clientX,
+            clientY: e.clientY,
+        }));
+    }, true);
+
+    document.addEventListener('pointercancel', () => {
+        sliderPointer = null;
+    }, true);
+
     document.addEventListener('click', (e) => {
         const closeBtn = e.target.closest('.bsr-modal__close');
         if (closeBtn) {

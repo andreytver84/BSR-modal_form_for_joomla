@@ -117,7 +117,7 @@ if (!function_exists('bsrSanitizeCssSelector')) {
     }
 }
 
-$assetVersion = '2.7.1';
+$assetVersion = '2.7.2';
 $app = Factory::getApplication();
 $doc = $app->getDocument();
 $base = Uri::root(true);
